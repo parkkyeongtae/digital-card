@@ -193,6 +193,30 @@
     font-weight: 800;
   }
 
+.position-badge {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: #3f6685;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.58),
+      rgba(235, 247, 255, 0.30)
+    );
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.80),
+    0 6px 16px rgba(31, 78, 121, 0.07);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+}
   .title {
     color: var(--text-sub);
     font-size: 15px;
@@ -200,6 +224,62 @@
     margin-bottom: 30px;
     font-weight: 500;
   }
+
+  .contact-box {
+  position: relative;
+  z-index: 1;
+  margin: 28px 0 24px;
+  padding: 18px 18px;
+  border-radius: 24px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.42),
+      rgba(235, 247, 255, 0.22)
+    );
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    0 10px 28px rgba(31, 78, 121, 0.07),
+    inset 0 1px 1px rgba(255, 255, 255, 0.76);
+  text-align: left;
+  user-select: text;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.58);
+}
+
+.contact-row:last-child {
+  border-bottom: 0;
+}
+
+.contact-label {
+  color: rgba(57, 76, 99, 0.68);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.contact-value {
+  color: #17466b;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  word-break: break-all;
+  user-select: text;
+}
+
+.contact-value:hover {
+  color: #0a84ff;
+  text-decoration: underline;
+}
 
   .btn {
     display: block;
@@ -405,19 +485,14 @@
     .logo {
       max-width: 180px;
     }
+
+    .position-badge {
+  font-size: 12px;
+  padding: 4px 9px;
+  margin-left: 6px;
+}
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    body::before,
-    body::after {
-      animation: none;
-    }
-
-    .btn,
-    .btn::before {
-      transition: none;
-    }
-  }
 </style>
 </head>
 <body>
@@ -427,19 +502,37 @@
       <!-- 회사 로고 이미지 주소를 여기에 넣으세요 -->
       <img class="logo" src="https://hri.co.kr/assets/images/main/logo.png" alt="현대경제연구원 로고">
 
-      <h1>박경태</h1>
+      <h1>
+  박경태
+  <span class="position-badge">연구원</span>
+</h1>
 
       <div class="title">
         현대경제연구원<br>
         전략기획팀
       </div>
 
-      <a class="btn" href="mailto:ktpark@hri.co.kr">이메일 보내기</a>
-      <a class="btn secondary" href="tel:01088861296">전화 걸기</a>
+<div class="contact-box">
+  <div class="contact-row">
+    <span class="contact-label">Email</span>
+    <a class="contact-value" href="mailto:ktpark@hri.co.kr">ktpark@hri.co.kr</a>
+  </div>
 
-       <button class="btn light copy" onclick="copyContact()">연락처 복사</button>
+  <div class="contact-row">
+    <span class="contact-label">Mobile</span>
+    <a class="contact-value" href="tel:01088861296">010-8886-1296</a>
+  </div>
 
-      <a class="btn light" href="https://www.hri.co.kr" target="_blank">회사 홈페이지</a>
+  <div class="contact-row">
+    <span class="contact-label">Office</span>
+    <a class="contact-value" href="tel:0220726332">02-2072-6332</a>
+  </div>
+
+  <div class="contact-row">
+    <span class="contact-label">Web</span>
+    <a class="contact-value" href="https://www.hri.co.kr" target="_blank" rel="noopener">www.hri.co.kr</a>
+  </div>
+</div>
 
             <div class="service-box">
         
@@ -463,20 +556,5 @@
     </section>
   </main>
 
-  <script>
-    function copyContact() {
-      const text = `박경태
-현대경제연구원 전략기획팀
-Email: ktpark@hri.co.kr
-Mobile: 010-8886-1296
-Web: https://www.hri.co.kr`;
-
-      navigator.clipboard.writeText(text).then(function() {
-        alert("연락처가 복사되었습니다.");
-      }).catch(function() {
-        alert("복사가 지원되지 않는 브라우저입니다. 화면의 연락처를 직접 복사해 주세요.");
-      });
-    }
-  </script>
 </body>
 </html>
