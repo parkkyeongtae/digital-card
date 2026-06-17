@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>박경태 | 현대경제연구원</title>
+  <meta name="description" content="박경태 현대경제연구원 디지털 명함">
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+      background: #f5f6f8;
+      color: #222;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .logo {
+      max-width: 180px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0 0 8px;
+    }
+    .title {
+      color: #666;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: block;
+      text-decoration: none;
+      color: #fff;
+      background: #1f4e79;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin: 10px 0;
+      font-weight: 600;
+    }
+    .btn.secondary {
+      background: #444;
+    }
+    .btn.light {
+      background: #eef1f5;
+      color: #222;
+    }
+    .info {
+      margin-top: 28px;
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+    .copy {
+      border: 0;
+      width: 100%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+
+      <!-- 회사 로고 이미지 주소를 여기에 넣으세요 -->
+      <img class="logo" src="https://hri.co.kr/assets/images/main/logo.png" alt="현대경제연구원 로고">
+
+      <h1>박경태</h1>
+
+      <div class="title">
+        현대경제연구원<br>
+        교육본부
+      </div>
+
+      <a class="btn" href="mailto:ktpark@hri.co.kr">이메일 보내기</a>
+      <a class="btn secondary" href="tel:01088861296">전화 걸기</a>
+
+      <button class="btn light copy" onclick="copyContact()">연락처 복사</button>
+
+      <a class="btn light" href="https://www.hri.co.kr" target="_blank">회사 홈페이지</a>
+
+      <div class="info">
+        Email: ktpark@hri.co.kr<br>
+        Mobile: 010-8886-1296<br>
+        Web: www.hri.co.kr
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    function copyContact() {
+      const text = `박경태
+현대경제연구원 교육본부
+Email: ktpark@hri.co.kr
+Mobile: 010-8886-1296
+Web: https://www.hri.co.kr`;
+
+      navigator.clipboard.writeText(text).then(function() {
+        alert("연락처가 복사되었습니다.");
+      }).catch(function() {
+        alert("복사가 지원되지 않는 브라우저입니다. 화면의 연락처를 직접 복사해 주세요.");
+      });
+    }
+  </script>
+</body>
+</html>
